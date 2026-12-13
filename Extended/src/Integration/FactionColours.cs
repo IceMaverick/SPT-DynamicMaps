@@ -73,7 +73,10 @@ namespace DynamicMapsExtended
                 _imageProperty = AccessTools.Property(marker, "Image");
                 _labelProperty = AccessTools.Property(marker, "Label");
                 if (add == null || setter == null || _imageProperty == null || _labelProperty == null ||
-                    add.GetParameters().Length != 4 || add.GetParameters()[2].ParameterType != typeof(Color))
+                    addParameters == null || addParameters.Length < 4 ||
+                    addParameters[1].ParameterType != typeof(string) ||
+                    addParameters[2].ParameterType != typeof(Color) ||
+                    addParameters[3].ParameterType != typeof(string))
                     throw new MissingMemberException("Unsupported DynamicMaps marker API");
                 harmony.Patch(add, postfix: new HarmonyMethod(typeof(FactionColours), nameof(MarkerCreated)));
                 harmony.Patch(setter, postfix: new HarmonyMethod(typeof(FactionColours), nameof(NativeColourChanged)));
