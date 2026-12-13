@@ -232,17 +232,17 @@ namespace DynamicMaps.DynamicMarkers
                 imagePath = FriendlyPlayerImagePath;
                 color = FriendlyPlayerColor;
             }
-            else if (player.IsNonVanillaBot() && Settings.ShowScavIntelLevel.Value <= intelLevel)
-            {
-                category = NonVanillaBotCategory;
-                imagePath = Settings.NonVanillaBotUseStar.Value ? StarImagePath : ArrowImagePath;
-                color = Settings.NonVanillaBotColor.Value;
-            }
             else if (player.IsTrackedBoss() && Settings.ShowBossIntelLevel.Value <= intelLevel)
             {
                 category = BossCategory;
                 imagePath = BossImagePath;
                 color = Settings.BossColor.Value;
+            }
+			else if (player.IsNonVanillaBot() && Settings.ShowScavIntelLevel.Value <= intelLevel)
+            {
+                category = NonVanillaBotCategory;
+                imagePath = Settings.NonVanillaBotUseStar.Value ? StarImagePath : ArrowImagePath;
+                color = Settings.NonVanillaBotColor.Value;
             }
             else if (player.IsPmc() && Settings.ShowPmcIntelLevel.Value <= intelLevel)
             {
