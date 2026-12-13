@@ -72,6 +72,7 @@ namespace DynamicMapsExtended
                 var setter = AccessTools.PropertySetter(marker, "Color");
                 _imageProperty = AccessTools.Property(marker, "Image");
                 _labelProperty = AccessTools.Property(marker, "Label");
+                var addParameters = add?.GetParameters();
                 if (add == null || setter == null || _imageProperty == null || _labelProperty == null ||
                     addParameters == null || addParameters.Length < 4 ||
                     addParameters[1].ParameterType != typeof(string) ||
